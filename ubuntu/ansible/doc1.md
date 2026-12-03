@@ -1,5 +1,28 @@
 # Ansible
 
+## 1. Create the inventory.ini structure
+```ini
+[webserver]
+192.168.1.100 ansible_user=ubuntu ansible_ssh_private_key_file=/root/.ssh/id_gusserver
+```
+
+### Command flags
+```
+apt search --names-only '^ansible$'
+apt install ansible -y
+ansible -h
+-i specify inventory host path
+-m Module Name of the action to execute (default=command)
+-a 'opt1=val1 opt2=val2' Command args (params)
+--become Run operations with become (does not imply password prompting)
+--become-user BECOME_USER Run operations as this user (default=root)
+```
+
+**Note:** For PostgreSQL modules, you may need to install the collection first:
+```bash
+ansible-galaxy collection install community.postgresql
+```
+## Config manually
 ## Git Pull a Repo
 ```bash
 ansible webserver -i inventory.ini -m git -a "repo=https://github.com/user/repo.git dest=/path/to/app version=main" --become
@@ -25,12 +48,7 @@ ansible webserver -i inventory.ini -m ansible.builtin.iptables -a "chain=INPUT p
 ansible webserver -i inventory.ini -m shell -a "uptime && free -h" --become
 ```
 
-**Note:** For PostgreSQL modules, you may need to install the collection first:
-```bash
-ansible-galaxy collection install community.postgresql
-```
-
-## 1. Full Server Setup Playbook
+## 2. Full Server Setup Playbook
 Save as `setup-server.yml`:
 ```yaml
 ---
@@ -87,14 +105,8 @@ Save as `setup-server.yml`:
         jump: ACCEPT
 ```
 
-## 2. Run the Playbook
+## 3. Run the Playbook
 ```bash
 # With password prompt
 ansible-playbook -i inventory.ini setup-server.yml --ask-become-pass
-```
-
-## 3. Your inventory.ini structure
-```ini
-[webserver]
-192.168.1.100 ansible_user=ubuntu ansible_ssh_private_key_file=/root/.ssh/id_gusserver
 ```
