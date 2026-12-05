@@ -2,6 +2,11 @@
 
 ### Send pub key to server admin
 ```bash
+# control ssh socket
+systemctl stop ssh.socket
+systemctl disable ssh.socket
+systemctl start ssh.socket
+
 ssh-keygen -t ed25519 -C "gustavo@email.com"
 
 eval "$(ssh-agent -s)"
