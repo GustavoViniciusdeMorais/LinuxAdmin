@@ -181,6 +181,11 @@ git checkout master
 git reset --hard origin/master
 echo 'Sarah_pass123' | sudo -S cp -a /home/sarah/web/. /var/www/html/
 echo 'Sarah_pass123' | sudo -S systemctl restart httpd
+# OR
+rm -rf web
+git clone repo-url 
+cd web
+sshpass -p "storage-server-pass" scp -r -o StrictHostKeyChecking=no ./* sarah@stapp01:/var/www/html/
 ```
   - Save
 
