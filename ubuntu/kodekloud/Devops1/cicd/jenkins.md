@@ -166,7 +166,7 @@ UI Configs
   - usage: only build jobs with label `stapp01`
   - launch: SSH — host `stapp01`, credentials `sarah`, manually trusted host key
   - Save → **Relaunch agent**
-
+- Also add the gitea with repo url and sarah user in the jenkins systems configs
 - New Item → `devops-app-deployment` → **Freestyle project** → OK
   - **Restrict where this project can be run**: `stapp01`
   - **Triggers**: Generic Webhook Trigger
@@ -186,10 +186,14 @@ rm -rf web
 git clone repo-url 
 cd web
 sshpass -p "storage-server-pass" scp -r -o StrictHostKeyChecking=no ./* sarah@stapp01:/var/www/html/
+# Passed only with, using the created node of name stapp01
+cd /var/www/html
+git fetch origin
+git reset --hard origin/master
 ```
   - Save
 
-###### Fixed with webhook
+###### Fixed with webhook, must use
 ```
 Add plugin of name Generic Webhook Trigger Plugin
 In the job configurations, select trigger
@@ -197,26 +201,9 @@ add the token of name gustavo
 
 In Gitea Webhook add the webhook of tipe gitea
 Link is
-https://8080-port-67u4mnoazaztq434.labs.kodekloud.com/generic-webhook-trigger/invoke?token=gustavo
-```
-
-###### Or With admin token
-- Create api token:
-  - Manage Jenkins > Users > Admin > Security
-  - Generate API Token
-
-- Create a freestyle job for deployment:
-  - name: nautilus-app-deployment
-  - Trigger: Build trigger remotely:
-    - BUILD TOKEN: kodekloud, anything you like
+https://8080-port-aa66rtuldp4yqccm.labs.kodekloud.com/generic-webhook-trigger/invoke?token=gustavo
 
 ```
-job token: kodekloud
-admin token: 111ee080c6e780d5ae756c8a2f13f51fb4
-
-https://admin:111ee080c6e780d5ae756c8a2f13f51fb4@8080-port-oowntrnv4ainpjen.labs.kodekloud.com/job/datacenter-app-deployment/build?token=kodekloud
-```
-
 ###### Test pipeline
 ```bash
 # On stapp01 as sarah
@@ -225,6 +212,7 @@ chown -R sarah:sarah /home/sarah/web
 git config --global user.email "sarah@stratos.xfusioncorp.com"
 git config --global user.name "sarah"
 yum install rsync -y
+# Exit sudo to commit as sarah
 cd /home/sarah/web
 echo "Welcome to the xFusionCorp Industries" > index.html
 git add index.html
