@@ -221,14 +221,26 @@ git push origin master
 ```
 ---
 ### Chained jobs
-- Create a job to execute shell
-- Access job configuration => Post build actions => type the name of the job
+- Create a job to execute shell in Build Steps
+  - Post-build Actions → Build other projects → Sec Job → check "Trigger only if build is stable"
+- Create a second job
+  - Config execute shell in Build Steps
 ```bash
+ssh sarah@stapp01
+sudo su
+chown -R sarah:sarah /var/www/html
+chown -R sarah:sarah /home/sarah/web
+cd /var/www/html/
+git remote -v
+git show -q
+yum update -y
+dnf install -y java-17-openjdk -y
+alternatives --config java
+java --version
+
 # first job
-sshpass -p '' ssh -o StrictHostKeyChecking=no tony@stapp01 -p 22 \
-"cd /var/www/html && git pull origin master"
+sshpass -p 'Sarah_pass123' ssh -o StrictHostKeyChecking=no sarah@stapp01 "cd /var/www/html && echo 'Sarah_pass123' | sudo -S git pull origin master"
 # sec job
-sshpass -p '' ssh -o StrictHostKeyChecking=no tony@stapp01 -p 22 \
-"echo 'pass' | sudo -S systemctl restart httpd"
+sshpass -p 'Sarah_pass123' ssh -o StrictHostKeyChecking=no sarah@stapp01 "echo 'Sarah_pass123' | sudo -S systemctl restart httpd"
 ```
 ---
