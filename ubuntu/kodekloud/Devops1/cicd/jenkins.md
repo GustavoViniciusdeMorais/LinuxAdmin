@@ -244,3 +244,50 @@ sshpass -p 'Sarah_pass123' ssh -o StrictHostKeyChecking=no sarah@stapp01 "cd /va
 sshpass -p 'Sarah_pass123' ssh -o StrictHostKeyChecking=no sarah@stapp01 "echo 'Sarah_pass123' | sudo -S systemctl restart httpd"
 ```
 ---
+### Mult stage pipeline single branch
+
+**1. Update & push `index.html` (on stapp01 as sarah)**
+```bash
+cd /var/www/html
+echo "Welcome to xFusionCorp Industries" > index.html
+git add index.html && git commit -m "update index" && git push origin master
+```
+
+**2. Agent node (UI: Manage Jenkins → Nodes → New Node)**
+- Name: `App Server 1`
+- Remote root dir: `/home/sarah/jenkins_agent`
+- Label: `stapp01`
+- Launch: SSH — host `stapp01`, credentials `sarah` / `Sarah_pass123`, trust host key
+- On stapp01: `dnf install -y java-17-openjdk` (if not installed), then **Relaunch agent**
+
+**3. Pipeline job `deploy-job`** (New Item → Pipeline, NOT Multibranch)
+```groovy
+pipeline {
+    agent { label 'stapp01' }
+    stages {
+        stage('Deploy') {
+            steps {
+                sh '''
+                cd /var/www/html
+                git fetch origin
+                git reset --hard origin/master
+                '''
+            }
+        }
+        stage('Test') {
+          steps {
+              sh '''
+              WEB_CONTENT=$(curl -sL http://stlb01:8091)
+              FILE_CONTENT=$(cat /var/www/html/index.html)
+              if [ "$WEB_CONTENT" == "$FILE_CONTENT" ]; then
+                  echo "Validation Success"
+              else
+                  echo "Validation Failure"
+                  exit 1
+              fi
+              '''
+          }
+        }
+    }
+}
+```
