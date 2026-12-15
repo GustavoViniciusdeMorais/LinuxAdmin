@@ -28,3 +28,4 @@ ss -ntulp | grep 8080
     - [Docker 1](./Devops1/docker_tasks/docker1.md)
     - [Kubernetes](./Devops1/k8s/kubernetes.md)
     - [CI CD](./Devops1/cicd/jenkins.md)
+    - [Automate Server Management](./Devops1/automate_servers/)
