@@ -10,3 +10,17 @@ ansible -h
 --become Run operations with become (does not imply password prompting)
 --become-user BECOME_USER Run operations as this user (default=root)
 ```
+---
+### 1 - Create inventory
+```bash
+cd /home/thor/playbook/
+touch inventory
+ansible -m ping -i inventory all
+ansible-playbook -i inventory playbook.yml
+```
+#### inventory file
+```ini
+[AppServer2]
+stapp02 ansible_host=stapp02 ansible_user=steve ansible_password='a@'
+```
+---
