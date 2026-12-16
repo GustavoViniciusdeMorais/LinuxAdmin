@@ -20,7 +20,7 @@ ansible-playbook -i inventory playbook.yml
 ```
 #### inventory file
 ```ini
-[AppServer2]
-stapp02 ansible_host=stapp02 ansible_user=steve ansible_password='a@'
+[stapp03]
+stapp03 ansible_host=stapp03 ansible_user=banner ansible_password='BgGr'
 ```
 ---
