@@ -24,3 +24,30 @@ ansible-playbook -i inventory playbook.yml
 stapp03 ansible_host=stapp03 ansible_user=banner ansible_password='BgGr'
 ```
 ---
+### 2 - Playbook simple task file
+```bash
+cd /home/thor/ansible
+nano inventory
+touch playbook.yml
+
+ansible -m ping -i inventory all
+ansible-playbook -i inventory playbook.yml
+```
+#### inventory file
+```ini
+[stapp01]
+stapp01 ansible_host=stapp01 ansible_user=tony ansible_password='Ir0nM@n'
+```
+#### playbook.yml
+```yml
+---
+- name: Create empty file
+  hosts: all
+  become: yes
+  tasks:
+    - name: Create /tmp/file.txt
+      file:
+        path: /tmp/file.txt
+        state: touch
+```
+---
