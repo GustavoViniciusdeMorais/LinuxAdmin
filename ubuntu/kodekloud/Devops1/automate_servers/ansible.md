@@ -51,3 +51,36 @@ stapp01 ansible_host=stapp01 ansible_user=tony ansible_password='Ir0nM@n'
         state: touch
 ```
 ---
+### 3 - Copy file
+```bash
+cd /home/thor/ansible
+touch inventory
+touch playbook.yml
+ansible -m ping -i inventory all
+ansible-playbook -i inventory playbook.yml
+```
+**inventory**
+```ini
+stapp01 ansible_host=stapp01 ansible_user=tony ansible_ssh_pass=Ir0nM@n
+stapp02 ansible_host=stapp02 ansible_user=steve ansible_ssh_pass=Am3ric@
+stapp03 ansible_host=stapp03 ansible_user=banner ansible_ssh_pass=BigGr33n
+```
+**playbook.yml**
+- Use `become: yes` because `/opt/itadmin` requires root to create.
+```yaml
+---
+- name: Copy index.html to app servers
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure /opt/itadmin exists
+      file:
+        path: /opt/itadmin
+        state: directory
+
+    - name: Copy index.html
+      copy:
+        src: /usr/src/itadmin/index.html
+        dest: /opt/itadmin/index.html
+```
+---
