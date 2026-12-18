@@ -56,7 +56,7 @@ stapp01 ansible_host=stapp01 ansible_user=tony ansible_password='Ir0nM@n'
 cd /home/thor/ansible
 touch inventory
 touch playbook.yml
-ansible -m ping -i inventory all
+ansible -m ping -i inventory stapp03
 ansible-playbook -i inventory playbook.yml
 ```
 **inventory**
