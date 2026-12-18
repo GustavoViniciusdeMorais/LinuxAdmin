@@ -36,6 +36,10 @@ echo "linux" > test1.txt
 echo "php" > test2.txt
 diff test1.txt test2.txt
 ```
+### usefull loops
+```bash
+while read -r line; do awk '{print length($line);}'; done < daily.sh
+```
 ### search text in files of dir
 ./search.sh /path/to/directory "text to search"
 ```bash
