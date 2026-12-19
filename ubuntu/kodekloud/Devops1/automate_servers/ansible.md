@@ -1,6 +1,7 @@
 # Ansible
 - [Manage web server](../../../../ubuntu/ansible/doc1.md)
 - [Ansible playbook](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html)
+- [cli docs](../../../../ubuntu/ansible/cli_doc_search.md)
 ```bash
 apt search --names-only '^ansible$'
 apt install ansible -y

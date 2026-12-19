@@ -1,5 +1,5 @@
 # Ansible
-
+- [cli docs](./cli_doc_search.md)
 ## 1. Create the inventory.ini structure
 ```ini
 [webserver]
