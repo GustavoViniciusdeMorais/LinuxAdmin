@@ -1,5 +1,6 @@
 # Ansible
 - [Manage web server](../../../../ubuntu/ansible/doc1.md)
+- [Ansible playbook](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html)
 ```bash
 apt search --names-only '^ansible$'
 apt install ansible -y
@@ -9,6 +10,13 @@ ansible -h
 -a 'opt1=val1 opt2=val2' Command args (params)
 --become Run operations with become (does not imply password prompting)
 --become-user BECOME_USER Run operations as this user (default=root)
+```
+#### Main commands
+```bash
+ansible -m ping -i inventory all # [or host name]
+ansible-playbook -i inventory playbook.yml
+# test server configs, ssh user@host 'cli command'
+sshpass -p '' ssh -o StrictHostKeyChecking=no tony@stapp01 -p 22 'stat /usr/src/appdata.txt'
 ```
 ---
 ### 1 - Create inventory
@@ -82,5 +90,22 @@ stapp03 ansible_host=stapp03 ansible_user=banner ansible_ssh_pass=BigGr33n
       copy:
         src: /usr/src/itadmin/index.html
         dest: /opt/itadmin/index.html
+```
+---
+### 4 - Create file in all app servers
+**playbook.yml**
+```yaml
+---
+- name: Create appdata.txt on all app servers
+  hosts: all
+  become: yes
+  tasks:
+    - name: Create blank file with owner and permissions
+      file:
+        path: /usr/src/appdata.txt
+        state: touch
+        mode: '0644'
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
 ```
 ---
