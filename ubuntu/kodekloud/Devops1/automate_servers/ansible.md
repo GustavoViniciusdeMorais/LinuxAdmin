@@ -113,7 +113,14 @@ stapp03 ansible_host=stapp03 ansible_user=banner ansible_ssh_pass=BigGr33n
 ### 5 - Ping module
 - [ssh config](https://github.com/GustavoViniciusdeMorais/LinuxAdmin/blob/main/ubuntu/ssh.md)
 ```bash
-# config ssh connection client/server
-ansible -m ping -i inventory stapp03
+# config ssh connection from client to server
+yum update --allowerasing -y
+yum install iputils -y
+ping -c 2 stapp02
+ansible -m ping -i inventory stapp02
+```
+**inventory**
+```ini
+stapp02 ansible_host=stapp02 ansible_user=steve ansible_ssh_private_key_file=/root/.ssh/id_ed25519
 ```
 ---
