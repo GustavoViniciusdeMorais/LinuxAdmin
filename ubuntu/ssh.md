@@ -9,6 +9,9 @@ systemctl start ssh.socket
 
 ssh-keygen -t ed25519 -C "ghost@kali.com"
 
+# send created key to server, must have a previous user in the server
+ssh-copy-id -i /root/.ssh/id_hack.pub -p 1313 user@[hostname or ip]
+
 eval "$(ssh-agent -s)"
 
 ssh-add /root/.ssh/id_hack
