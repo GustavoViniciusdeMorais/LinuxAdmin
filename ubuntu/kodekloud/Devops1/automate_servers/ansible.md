@@ -121,6 +121,11 @@ ansible -m ping -i inventory stapp02
 ```
 **inventory**
 ```ini
-stapp02 ansible_host=stapp02 ansible_user=steve ansible_ssh_private_key_file=/root/.ssh/id_ed25519
+stapp01 ansible_host=stapp01 ansible_user=tony ansible_ssh_pass=Ir0nM@n
+stapp02  ansible_host=stapp02 ansible_user=steve  ansible_ssh_pass=Am3ric@
+stapp03 ansible_host=stapp03 ansible_user=banner  ansible_ssh_pass=BigGr33n
+
+[all:vars]
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
 ```
 ---
