@@ -21,6 +21,7 @@ ss -ntulp | grep 8080
 - [lfcs essential cli](../lfcs_admin/essential_commands.md)
 - [Linux 1](./Linux/linux1.md)
     - [Advanced1](./Linux/advanced1.md)
+    - [Level 2](./Linux/Level2/first_12_tasks.md)
 - [Devops 1](./Devops1/devops1.md)
     - [Web Services 1](./Devops1/linux_services/web_services1.md)
     - [Web Services 2](./Devops1/linux_services/web_services2.md)
