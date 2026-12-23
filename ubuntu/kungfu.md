@@ -1,6 +1,10 @@
 # Kung Fu Tips
+### text manipulation
 ```bash
 grep -in '.*product.*' $(grep -rl product src/)
+-E, --extended-regexp
+-v, --invert-match
+grep -E -v '^#|^$' /etc/apache2/ports.conf | tail -3
 ```
 ```bash
 awk -F: '{print $1,$NF}' /etc/passwd | sort | column -t
