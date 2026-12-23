@@ -57,4 +57,6 @@ figlet LINUX
 ```bash
 echo -e "\e[34m" # colors ansi code
 # echo -e "\e[0m" # reset
+# idea for zsh cli
+# (root㉿ghost-kali)$>
 ```
