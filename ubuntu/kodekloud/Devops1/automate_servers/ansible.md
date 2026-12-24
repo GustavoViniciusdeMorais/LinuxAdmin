@@ -129,3 +129,23 @@ stapp03 ansible_host=stapp03 ansible_user=banner  ansible_ssh_pass=BigGr33n
 ansible_ssh_common_args='-o StrictHostKeyChecking=no'
 ```
 ---
+### 6 - Install package
+**playbook.yml**
+```yaml
+---
+- name: Update system and install chrony
+  hosts: all
+  become: yes
+  tasks:
+    - name: Update all packages
+      yum:
+        name: '*'
+        state: latest
+        skip_broken: yes
+
+    - name: Install chrony
+      yum:
+        name: chrony
+        state: present
+        skip_broken: yes
+```
