@@ -1,5 +1,5 @@
 #!/bin/bash
-repos='UnixStudy Database_Studies Hacking_Studies PhpProjectSetup WebServices_Studies Docker_Study Shell_Scripts Python_Studies Git_Basic_Commands'
+repos='LinuxAdmin Git_Basic_Commands PhpProjectSetup  Database_Studies WebServices_Studies Hacking_Studies Docker_Study Shell_Scripts'
 for repo in $repos; do 
     echo "Folder: ${repo}";
     cd /home/gustavo/Studies/$repo;
