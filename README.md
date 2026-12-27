@@ -1,25 +1,25 @@
 # Linux Admin
 
-- [Daily Bash](./ubuntu/daily_bash.md)
-- [UserGroups](./ubuntu/user_groups.md)
-- [CronJob](./ubuntu/cronjob.md)
-- [Files and Directories](./ubuntu/files_directories.md)
-- [Ssh agent client](./ubuntu/ssh.md)
-- [Process Management](./ubuntu/process_management.md)
-- [Alias commands](./ubuntu/alias.md)
-- [Admin tips](./ubuntu/linux_commands.md)
-- [Kungfu commands](./ubuntu/kungfu.md)
-- [Networking](./ubuntu/networking.md)
-- [Main Linux Service Manage](./ubuntu/main_manage_services.md)
-- [Servers](./ubuntu/servers)
-- [DistributedFileSystem](./ubuntu/DistributedFileSystem.md)
-- [Third party repo etc sources](./ubuntu/third_part_repos.md)
-- [Config ZSH](./ubuntu/config_zsh.md)
+- [Daily Bash](./tutorials/daily_bash.md)
+- [UserGroups](./tutorials/user_groups.md)
+- [CronJob](./tutorials/cronjob.md)
+- [Files and Directories](./tutorials/files_directories.md)
+- [Ssh agent client](./tutorials/ssh.md)
+- [Process Management](./tutorials/process_management.md)
+- [Alias commands](./tutorials/alias.md)
+- [Admin tips](./tutorials/linux_commands.md)
+- [Kungfu commands](./tutorials/kungfu.md)
+- [Networking](./tutorials/networking.md)
+- [Main Linux Service Manage](./tutorials/main_manage_services.md)
+- [Servers](./tutorials/servers)
+- [DistributedFileSystem](./tutorials/DistributedFileSystem.md)
+- [Third party repo etc sources](./tutorials/third_part_repos.md)
+- [Config ZSH](./tutorials/config_zsh.md)
 
 ## KodeKloud Devops
-- [lfcs essential cli](./ubuntu/lfcs_admin/essential_commands.md)
-- [kodekloud main](./ubuntu/kodekloud/kodekloudmain.md)
-- [Ansible tutorials](./ubuntu/ansible/doc1.md)
+- [lfcs essential cli](./tutorials/lfcs_admin/essential_commands.md)
+- [kodekloud main](./tutorials/kodekloud/kodekloudmain.md)
+- [Ansible tutorials](./tutorials/ansible/doc1.md)
 
 ### Add current user permission to files in the folder
 ```sh
