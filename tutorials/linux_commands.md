@@ -8,6 +8,7 @@ grep -in 'word.*' $filepath # . is any char and * is as many
 grep -in '.*product.*' $(grep -rl product src/)
 ls -lh api/src/controllers/* | grep -i 'user.*'
 ```
+---
 ### Dump file write real time
 ```bash
 tail -f echo_file.txt
@@ -18,15 +19,18 @@ tail -f nc.txt
 nc -v localhost 4005
 php
 ```
+---
 ### Sed
 ```bash
 # -i.bkp is for backup, 2 is for sec line, g is for global
 sed -i.bkp '2s/kali/parrot/g' rock.txt
 ```
+---
 ### CLI Coding
 ```bash
 php -r "print_r(strlen('linux'));" && echo ""
 ```
+---
 ### AWK Coding and piping
 ```bash
 echo "LINUX" | figlet $1
@@ -34,6 +38,7 @@ alias | grep my
 echo "abcdef" | awk '{print length($1)}'
 echo "test" | awk '{if (length($1) > 2) print $1}'
 ```
+---
 ### Tips
 ```bash
 cat rock.txt | grep [at] | sort -r
@@ -42,12 +47,14 @@ ose="kali linux"
 echo ${ose:0:3}
 wc -l public/index.php # word count
 ```
+---
 ### Systemctl
 ```bash
 systemctl status nginx
 systemctl disable nginx
 systemctl stop nginx
 ```
+---
 ### Optmize
 ```bash
 apt update && apt upgrade -y
@@ -63,6 +70,7 @@ systemctl list-unit-files --state=enabled
 systemctl --type=service --state=running
 ps aux --sort=-%mem | head -n 5
 ```
+---
 ### Env Variables
 ```bash
 nano /etc/environment
@@ -74,10 +82,12 @@ printenv OSE
 export OSE='parrot'
 unset OSE
 ```
+---
 ### Uptime
 ```bash
 uptime
 ```
+---
 ### JSON
 ```bash
 apt install jq -y
@@ -85,6 +95,7 @@ nano ninja.json
 cat ninja.json | jq .
 cat ninja.json | jq -c .
 ```
+---
 ### Top
 ```bash
 top
@@ -95,6 +106,7 @@ Ctrl L # to search string
 ```bash
 ss -ntlp | grep ssh
 ```
+---
 ### Daily Git
 ```bash
 git status
@@ -107,6 +119,7 @@ git checkout -b [branch-name] origin/[branch-name]
 git stash apply --index 0
 chown -R gustavo:gustavo ./
 ```
+---
 ### Linux stdin out error
 stdin 0, stdout 1, stderr 2
 ```bash  
@@ -120,4 +133,16 @@ ls /unexistingdirectory 2> errors.txt
 cat file.txt | grep 'text' | sort > sorted_results.txt
 
 diff <(cat rock.txt) <(ls -lh)
+```
+---
+### Pipe example and file diff
+**Options for diff**
+- -u; Unified format, with context
+    - Output uses `+` for added lines, `-` for deleted lines, and spaces for unchanged context.
+- -y; Side-by-side comparison
+    - Left column is `test1.txt`, right column is `test2.txt`. Markers in the middle: `<` means only left side has it, `>` means only right side has it, `|` means both sides differ.
+- --suppress-common-lines; Used with `-y`, hides identical lines
+```bash
+cat test1.txt | tr " " "\n" > test1.tmp && mv test1.tmp test1.txt
+diff -y --suppress-common-lines test1.txt test2.txt
 ```
