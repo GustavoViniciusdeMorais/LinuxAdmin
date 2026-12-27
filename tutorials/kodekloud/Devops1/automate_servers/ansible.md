@@ -70,9 +70,9 @@ ansible-playbook -i inventory playbook.yml
 ```
 **inventory**
 ```ini
-stapp01 ansible_host=stapp01 ansible_user=tony ansible_ssh_pass=Ir0nM@n
-stapp02 ansible_host=stapp02 ansible_user=steve ansible_ssh_pass=Am3ric@
-stapp03 ansible_host=stapp03 ansible_user=banner ansible_ssh_pass=BigGr33n
+stapp01 ansible_host=stapp01 ansible_user=tony ansible_ssh_pass=Ir0nM@n ansible_become_password=Ir0nM@n
+stapp02 ansible_host=stapp02 ansible_user=steve ansible_ssh_pass=Am3ric@ ansible_become_password=Am3ric@
+stapp03 ansible_host=stapp03 ansible_user=banner ansible_ssh_pass=BigGr33n ansible_become_password=BigGr33n
 ```
 **playbook.yml**
 - Use `become: yes` because `/opt/itadmin` requires root to create.
