@@ -149,3 +149,42 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         state: present
         skip_broken: yes
 ```
+---
+### 7 - Config HTTP Service
+**playbook.yml**
+```yaml
+---
+- name: Install and configure httpd
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install httpd
+      yum:
+        name: httpd
+        state: present
+
+    - name: Start httpd service
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Create index.html with content
+      blockinfile:
+        path: /var/www/html/index.html
+        create: yes
+        block: |
+          Welcome to XfusionCorp!
+
+          This is  Nautilus sample file, created using Ansible!
+
+          Please do not modify this file manually!
+
+    - name: Set file ownership and permissions
+      file:
+        path: /var/www/html/index.html
+        owner: apache
+        group: apache
+        mode: '0777'
+```
+---
