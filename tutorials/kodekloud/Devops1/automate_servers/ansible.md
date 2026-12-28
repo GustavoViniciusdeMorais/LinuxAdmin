@@ -188,3 +188,23 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         mode: '0777'
 ```
 ---
+### 8 - Simple config httpd service
+**playbook.yml**
+```yaml
+---
+- name: Install and enable httpd
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install httpd
+      yum:
+        name: httpd
+        state: present
+
+    - name: Start httpd service
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+```
+---
