@@ -3,12 +3,20 @@
 ```bash
 apt install net-tools traceroute -y
 ping -c 2 [ip]
-telnet [ip] [port]
 ftp [ip] [port]
 tracepath -b -n -l 1 [host]
 traceroute -q 1 -n [host]
 ss -ntlp
 nmap -v -sV -T5 -p 21,22,80 [host]
+```
+### Simple process socket
+```bash
+# using netcat, options -l listen and -p source port
+# open socket
+nc -lp 4005
+# connection options
+nc localhost 4005
+telnet localhost 4005
 ```
 ### Reverse shell dev/tcp
 ```bash
