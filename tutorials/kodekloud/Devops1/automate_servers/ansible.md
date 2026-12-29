@@ -208,3 +208,77 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         enabled: yes
 ```
 ---
+### 9 - Config ACLs
+**playbook.yml**
+```yaml
+---
+- name: Configure dir
+  hosts: all
+  become: yes
+  tasks:
+    - name: Create directory
+      file:
+        path: /opt/data
+        state: directory
+
+- name: Configure stapp01
+  hosts: stapp01
+  become: yes
+  tasks:
+    - name: Create file
+      file:
+        path: /opt/data/blog.txt
+        state: touch
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Set ACL
+      acl:
+        path: /opt/data/blog.txt
+        entity: tony
+        etype: group
+        permissions: r
+        state: present
+
+- name: Configure stapp02
+  hosts: stapp02
+  become: yes
+  tasks:
+    - name: Create file
+      file:
+        path: /opt/data/story.txt
+        state: touch
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Set ACL
+      acl:
+        path: /opt/data/story.txt
+        entity: steve
+        etype: user
+        permissions: rw
+        state: present
+
+- name: Configure stapp03
+  hosts: stapp03
+  become: yes
+  tasks:
+    - name: Create file
+      file:
+        path: /opt/data/media.txt
+        state: touch
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Set ACL
+      acl:
+        path: /opt/data/media.txt
+        entity: banner
+        etype: group
+        permissions: rw
+        state: present
+```
+---
