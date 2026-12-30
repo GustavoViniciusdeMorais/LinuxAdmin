@@ -82,6 +82,18 @@ printenv OSE
 export OSE='parrot'
 unset OSE
 ```
+**second way**
+```bash
+nano /root/.zshrc # or /root/.bashrc
+# Add at the end (must include export)
+export MYSQL_HOST="localhost"
+export MYSQL_PORT="3306"
+export MYSQL_USER="root"
+export MYSQL_PASSWORD="your-password"
+export MYSQL_DATABASE="your-database"
+# Save and exit, then
+source /root/.zshrc # or /root/.bashrc
+```
 ---
 ### Uptime
 ```bash
