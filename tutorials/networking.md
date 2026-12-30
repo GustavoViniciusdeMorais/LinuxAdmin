@@ -18,6 +18,13 @@ nc -lp 4005
 nc localhost 4005
 telnet localhost 4005
 ```
+### Basic Scans
+- [all scans](https://github.com/GustavoViniciusdeMorais/Hacking_Studies/blob/virtual-network/tutorials/pentest/all_scans.md)
+```bash
+nmap -sV --script http-title -p 80 localhost
+nslookup scanme.nmap.org
+nc -v localhost 8081 -w 1
+```
 ### Reverse shell dev/tcp
 ```bash
 nc -vlnp 4444
