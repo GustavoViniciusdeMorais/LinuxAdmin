@@ -307,7 +307,7 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         dest: /var/www/html/index.html
         owner: apache
         group: apache
-        mode: '0655'
+        mode: '0744'
 
     - name: Add Nautilus sample content
       lineinfile:
@@ -326,7 +326,7 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         path: /var/www/html/index.html
         owner: apache
         group: apache
-        mode: '0755'
+        mode: '0744'
 ```
 **clearfile.yml**
 ```yml
