@@ -301,15 +301,21 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         state: started
         enabled: yes
     
-    - name: Add initial content to index.html
-      blockinfile:
-        path: /var/www/html/index.html
-        create: yes
-        marker: ""
-        block: |
-          This is a Nautilus sample file, created using Ansible!
+    - name: Clear index.html before writing
+      copy:
+        content: ""
+        dest: /var/www/html/index.html
+        owner: apache
+        group: apache
+        mode: '0655'
 
-    - name: Add welcome line at top of index.html
+    - name: Add Nautilus sample content
+      lineinfile:
+        path: /var/www/html/index.html
+        line: "This is a Nautilus sample file, created using Ansible!"
+        create: yes
+
+    - name: Add welcome line at top
       lineinfile:
         path: /var/www/html/index.html
         line: "Welcome to xFusionCorp Industries!"
@@ -318,6 +324,21 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
     - name: Set file ownership and permissions
       file:
         path: /var/www/html/index.html
+        owner: apache
+        group: apache
+        mode: '0755'
+```
+**clearfile.yml**
+```yml
+---
+- name: Clear file
+  hosts: all
+  become: yes
+  tasks:
+    - name: Clear file index.html
+      copy:
+        content: ""
+        dest: /var/www/html/index.html
         owner: apache
         group: apache
         mode: '0655'
