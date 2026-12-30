@@ -282,3 +282,44 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         state: present
 ```
 ---
+### 10 - Config httpd and edit index.html
+**playbook.yml**
+```yaml
+---
+- name: Install and enable httpd
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install httpd
+      yum:
+        name: httpd
+        state: present
+
+    - name: Start httpd service
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+    
+    - name: Add initial content to index.html
+      blockinfile:
+        path: /var/www/html/index.html
+        create: yes
+        marker: ""
+        block: |
+          This is a Nautilus sample file, created using Ansible!
+
+    - name: Add welcome line at top of index.html
+      lineinfile:
+        path: /var/www/html/index.html
+        line: "Welcome to xFusionCorp Industries!"
+        insertbefore: BOF
+
+    - name: Set file ownership and permissions
+      file:
+        path: /var/www/html/index.html
+        owner: apache
+        group: apache
+        mode: '0655'
+```
+---
