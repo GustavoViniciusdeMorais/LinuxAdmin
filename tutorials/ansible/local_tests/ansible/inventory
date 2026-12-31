@@ -1,0 +1,5 @@
+centserver ansible_host=centserver ansible_user=ansible ansible_ssh_pass=ansible ansible_become_password=ansible
+stapp01 ansible_host=stapp01 ansible_user=tony ansible_ssh_pass=Ir0nM@n ansible_become_password=Ir0nM@n
+
+[all:vars]
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
