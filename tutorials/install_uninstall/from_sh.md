@@ -11,6 +11,7 @@ rm -f $(which xollama)
 
 # 3. Remove libraries and data
 rm -rf /usr/local/lib/xollama /usr/share/xollama
+rm -rf /usr/bin/xollama
 
 # 4. Remove user/group (if created)
 userdel xollama 2>/dev/null
