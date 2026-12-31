@@ -344,3 +344,47 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
         mode: '0655'
 ```
 ---
+### 11 - Ansible jinja2 template
+**1. Update `/home/thor/ansible/playbook.yml`**
+```yaml
+---
+- hosts: stapp03
+  become: yes
+  become_user: root
+  roles:
+    - role/httpd
+```
+**2. Create Jinja2 template**
+```bash
+cd /home/thor/
+mkdir -p ansible/role/httpd/templates
+cat > /home/thor/ansible/role/httpd/templates/index.html.j2 <<'EOF'
+This file was created using Ansible on {{ inventory_hostname }}
+EOF
+mkdir -p role/httpd/tasks
+# after all, run
+ansible-playbook -i inventory playbook.yml
+```
+**3. Add task in `/home/thor/ansible/role/httpd/tasks/main.yml`**
+```yaml
+---
+- name: Install httpd
+  yum:
+    name: httpd
+    state: present
+
+- name: Start httpd
+  service:
+    name: httpd
+    state: started
+    enabled: yes
+
+- name: Deploy index.html template
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: '0655'
+```
+---
