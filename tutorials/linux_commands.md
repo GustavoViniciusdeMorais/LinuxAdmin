@@ -1,4 +1,5 @@
 # Linux Commands
+- [Linux Kungfu](./kungfu.md)
 ### Find
 ```bash
 # 2>/dev/null for no error output

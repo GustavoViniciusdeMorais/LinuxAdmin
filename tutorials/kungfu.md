@@ -43,6 +43,9 @@ diff test1.txt test2.txt
 ```bash
 while read -r line; do awk '{print length($line);}'; done < daily.sh
 ```
+```bash
+for file in $(ls .); do [ "$file" = "test3.txt" ] && mv "$file" "$(date +%F)-$file"; done
+```
 ### search text in files of dir
 ./search.sh /path/to/directory "text to search"
 ```bash

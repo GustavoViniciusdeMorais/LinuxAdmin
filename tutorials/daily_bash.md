@@ -1,5 +1,5 @@
 # Daily Bash Linux CLI
-
+- [Linux Admin](./linux_commands.md)
 ```bash
 mkdir api
 cd api
