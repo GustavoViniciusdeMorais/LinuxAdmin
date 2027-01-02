@@ -388,3 +388,39 @@ ansible-playbook -i inventory playbook.yml
     mode: '0655'
 ```
 ---
+### Always 13 - Ansible Conditionals
+**playbook.yml**
+```yml
+---
+- name: Conditionals
+  hosts: all
+  become: yes
+  tasks:
+    - name: stapp01
+      copy:
+        src: /usr/src/itadmin/blog.txt
+        dest: /opt/itadmin/blog.txt
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0644'
+      when: ansible_nodename == "stapp01"
+      
+    - name: stapp02
+      copy:
+        src: /usr/src/itadmin/story.txt
+        dest: /opt/itadmin/story.txt
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0644'
+      when: ansible_nodename == "stapp02"
+
+    - name: stapp03
+      copy:
+        src: /usr/src/itadmin/media.txt
+        dest: /opt/itadmin/media.txt
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0644'
+      when: ansible_nodename == "stapp03"
+```
+---

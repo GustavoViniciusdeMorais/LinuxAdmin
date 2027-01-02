@@ -20,13 +20,17 @@ ss -ntulp | grep 8080
 ```
 - [lfcs essential cli](../lfcs_admin/essential_commands.md)
 - [Linux 1](./Linux/linux1.md)
-    - [Advanced1](./Linux/advanced1.md)
+    - [Advanced 1](./Linux/advanced1.md)
     - [Level 2](./Linux/Level2/first_12_tasks.md)
 - [Devops 1](./Devops1/devops1.md)
     - [Web Services 1](./Devops1/linux_services/web_services1.md)
     - [Web Services 2](./Devops1/linux_services/web_services2.md)
-    - [Git](./Devops1/git_tasks/git1.md)
-    - [Docker 1](./Devops1/docker_tasks/docker1.md)
-    - [Kubernetes](./Devops1/k8s/kubernetes.md)
-    - [CI CD](./Devops1/cicd/jenkins.md)
-    - [Automate Server Management](./Devops1/automate_servers/)
+    - Version Control System
+        - [Git](./Devops1/git_tasks/git1.md)
+    - Virtualization
+        - [Docker 1](./Devops1/docker_tasks/docker1.md)
+        - [Kubernetes](./Devops1/k8s/kubernetes.md)
+    - CI CD
+        - [Jenkins](./Devops1/cicd/jenkins.md)
+    - Automate Server Management
+        - [Ansible](./Devops1/automate_servers/ansible.md)
