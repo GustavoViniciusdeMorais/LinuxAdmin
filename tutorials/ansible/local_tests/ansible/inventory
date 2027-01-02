@@ -1,4 +1,5 @@
 centserver ansible_host=centserver ansible_user=ansible ansible_ssh_pass=ansible ansible_become_password=ansible
+mylocal ansible_host=localhost ansible_user=gustavo ansible_ssh_private_key_file=/root/.ssh/id_localhost
 stapp01 ansible_host=stapp01 ansible_user=tony ansible_ssh_pass=Ir0nM@n ansible_become_password=Ir0nM@n
 
 [all:vars]

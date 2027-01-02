@@ -17,6 +17,15 @@ ssh-keygen -f '/root/.ssh/known_hosts' -R 'centserver'
 
 ansible -i inventory -m ping all
 ```
+### Local test
+```bash
+service ssh start
+ssh-keygen -t ed25519 -C "gustavocop14dos@gmail.com"
+chown -R gustavo:gustavo /home/gustavo/.ssh/authorized_keys
+ssh-copy-id -i /root/.ssh/id_localhost gustavo@localhost
+nano /etc/hosts
+ansible -m ping -i inventory mylocal
+```
 **centserver.dockerfile**
 ```dockerfile
 FROM rockylinux:9-minimal
